@@ -45,32 +45,18 @@ return {
   {
     "zbirenbaum/copilot.lua",
     cmd = "Copilot",
-    build = ":Copilot auth",
     event = "InsertEnter",
     opts = {
       suggestion = {
-        accept = "<M-l>",
-        enabled = true,
+        enabled = true, -- Force enable ghost text
         auto_trigger = true,
-        hide_during_completion = vim.g.ai_cmp,
+        debounce = 50,
         keymap = {
+          accept = "<C-l>", -- Ctrl-L (Standard ghost text)
           next = "<M-]>",
           prev = "<M-[>",
+          dismiss = "<C-]>",
         },
-      },
-      panel = { enabled = false },
-      filetypes = {
-        markdown = true,
-        help = true,
-      },
-      model = "gemini-3-pro-preview",
-    },
-  },
-  {
-    "folke/sidekick.nvim",
-    opts = {
-      nes = {
-        enabled = false,
       },
     },
   },

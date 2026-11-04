@@ -75,4 +75,28 @@ return {
     },
     cmd = { "CsvViewEnable", "CsvViewDisable", "CsvViewToggle" },
   },
+  {
+    "folke/snacks.nvim",
+    opts = {
+      -- Enable the GitHub module
+      gh = { enabled = true },
+    },
+    keys = {
+      -- Add custom keymaps to launch the pickers
+      {
+        "<leader>gp",
+        function()
+          Snacks.picker.gh_pr()
+        end,
+        desc = "GitHub PRs",
+      },
+      {
+        "<leader>gi",
+        function()
+          Snacks.picker.gh_issue()
+        end,
+        desc = "GitHub Issues",
+      },
+    },
+  },
 }

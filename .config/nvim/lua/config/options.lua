@@ -8,6 +8,8 @@ vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
 vim.opt.foldenable = false
 vim.opt.clipboard = ""
+-- Native inline completions don't support being shown as regular completions
+vim.g.ai_cmp = false
 -- vim.opt.tabstop = 8
 -- vim.opt.shiftwidth = 8
 -- vim.opt.expandtab = true
