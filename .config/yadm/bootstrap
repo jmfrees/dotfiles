@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "==> Bootstrapping dotfiles ($(uname -s))"
+
+# 1. mise toolchains
+if command -v mise >/dev/null 2>&1; then
+  echo "==> Installing mise tools"
+  mise install
+else
+  echo "--> Skipping mise (not installed)"
+fi
+
+# 2. Fish plugins via fisher
+if command -v fish >/dev/null 2>&1; then
+  echo "==> Setting up Fish plugins"
+  fish -c '
+    if not functions -q fisher
+      curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source
+    end
+    fisher update
+  '
+else
+  echo "--> Skipping Fish plugins (fish not installed)"
+fi
+
+# 3. worktrunk Fish shell integration
+if command -v wt >/dev/null 2>&1 && command -v fish >/dev/null 2>&1; then
+  echo "==> Installing worktrunk Fish integration"
+  wt config shell install fish || true
+fi
+
+# 4. Herdr plugins
+if command -v herdr >/dev/null 2>&1; then
+  echo "==> Installing Herdr plugins"
+  installed="$(herdr plugin list 2>/dev/null || true)"
+  for repo in thanhdat77/herdr-navigator hhdebb/herdr-radar; do
+    name="${repo#*/}"
+    if ! printf '%s\n' "$installed" | grep -q "$name"; then
+      herdr plugin install -y "$repo" || true
+    fi
+  done
+  echo "    Note: run Herdr's 'hhdebb.herdr-radar: install-font' action once on a new machine to install the icon font."
+else
+  echo "--> Skipping Herdr plugins (herdr not installed)"
+fi
+
+echo "==> Bootstrap complete"

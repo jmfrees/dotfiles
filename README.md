@@ -1,45 +1,41 @@
-# Instructions for system setup
+# Dotfiles
+
+Managed with [yadm](https://yadm.io/) for both **macOS** and **Linux**.
+
+## New machine setup
+
+1. Install `yadm` (e.g. `brew install yadm` on macOS, or `pacman -S yadm` / `apt install yadm` on Linux).
+2. Clone and bootstrap:
 
 ```bash
-alias config='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
-echo ".dotfiles" >> .gitignore
-# replace git uri with https://github.com/jmfrees/dotfiles.git if you don't want
-# to set up ssh keys
-git clone --bare git@github.com:jmfrees/dotfiles.git $HOME/.dotfiles
-
-config stash && config checkout
-config config --local status.showUntrackedFiles no
-
-# home
-cd ~/.config/archpaks/
-bash install.sh
-
-# fish setup
-chsh -s /usr/bin/fish
-fish
-fisher install < ~/.config/fish/fish_plugins
-fish ~/.config/fish/onetime.fish
+yadm clone git@github.com:jmfrees/dotfiles.git --bootstrap
+# or via HTTPS if SSH keys aren't configured yet:
+# yadm clone https://github.com/jmfrees/dotfiles.git --bootstrap
 ```
 
-# Vim setup
+The bootstrap script (`~/.config/yadm/bootstrap`) will automatically set up:
+- **mise** toolchains (`~/.config/mise/config.toml`)
+- **Fish** plugins via `fisher` (`~/.config/fish/fish_plugins`)
+- **worktrunk** Fish shell integration (`wt config shell install fish`)
+- **Herdr** plugins (`thanhdat77/herdr-navigator`, `hhdebb/herdr-radar`)
 
-If you used the steps above to setup all dotfiles, you do not need to do anything
-else to set up vim configs.
+### Machine-local / work overrides (untracked)
+- **Fish:** drop any machine- or work-specific `.fish` files into `~/.config/fish/conf.d/` — Fish auto-sources them.
+- **mise:** put per-machine tools in `~/.config/mise/config.local.toml` — mise layers it on top of `config.toml`.
 
-If you want to only set up nvim, see below.
+### Tracking new files
+`~/.gitignore` defaults to `*` (deny-all) to prevent leaking secrets or runtime files. Explicitly add files with:
 
-My current Vim Setup is based off of [LazyVim](https://www.lazyvim.org/).
-You can follow the instructions to install [here](https://www.lazyvim.org/installation).
+```bash
+yadm add -f <path>
+yadm commit -m "..."
+yadm push
+```
 
-Note: This does require Neovim > 0.9.0 to be installed.
+## Neovim setup
 
-To use my configuration:
-Run `cp -r $(pwd)/.config/nvim/* ~/.config/nvim/`
-
-In order to be able to pull the latest updates from the upstream repository, you
-can also consider symlink the configuration files instead of copying them.
-But that is an exercise left to the reader.
+Based on [LazyVim](https://www.lazyvim.org/) (requires Neovim > 0.9.0). Cloning with `yadm` installs the config into `~/.config/nvim/` automatically.
 
 ## Acknowledgements
 
-Thank you to @gregdan3 for much of the initial content in the configs and how to set up a repository like this correctly.
+Thank you to @gregdan3 for much of the initial content in the configs.

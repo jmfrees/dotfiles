@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+dir="$1"
+
+if [ "$dir" = "" ]; then
+	echo "Usage: smart-move <left|right|up|down>"
+	exit 1
+fi
+
+before="$(aerospace list-tree)"
+
+# 1. Attempt normal movement within workspace
+aerospace move "$dir"
+
+after="$(aerospace list-tree)"
+
+# 2. If no change, move to monitor
+if [ "$before" = "$after" ]; then
+	aerospace move-node-to-monitor "$dir"
+
+	# 3. Switch to the workspace where the node now lives
+	aerospace focus --workspace recent
+
+	# 4. Focus the node itself (ensure input is directed correctly)
+	aerospace focus --node recent
+fi

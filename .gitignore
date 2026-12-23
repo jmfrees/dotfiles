@@ -1,2 +1,4 @@
-# ignore all, user must -f to add
+# Default-deny allowlist for yadm: ignore everything in $HOME unless explicitly
+# added with `yadm add -f <path>`. This prevents accidentally committing
+# secrets, credentials, work-specific configs, caches, or runtime state.
 *

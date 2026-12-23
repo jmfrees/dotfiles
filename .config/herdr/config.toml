@@ -93,8 +93,8 @@ remove_worktree = "prefix+shift+u"  # unlink/remove; opens confirmation
 # close_workspace = "prefix+shift+d"
 # previous_workspace = "" # optional, unset by default
 # next_workspace = ""     # optional, unset by default
-previous_agent = "ctrl+shift+,"
-next_agent = "ctrl+shift+."
+previous_agent = "ctrl+alt+p"
+next_agent = "ctrl+alt+n"
 focus_agent = "prefix+alt+1..9"
 # remote_image_paste = "ctrl+v" # only active in herdr --remote; empty disables raw-key image paste
 # new_tab = "prefix+c"
@@ -330,6 +330,7 @@ tab_bar_right = [
 # delivery = "off"
 # delay_seconds = 1
 
+delivery = "terminal"
 [ui.toast.herdr]
 # position = "bottom-right"
 

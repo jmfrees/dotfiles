@@ -1,0 +1,12 @@
+[tools]
+go = "1.26.5"
+python = "3.11"
+java = "openjdk-17"
+rust = "1.91"
+node = "latest"
+uv = "latest"
+npm = "latest"
+poetry = "latest"
+worktrunk = { version = "latest", workflow = "release.yaml" }
+"npm:@earendil-works/pi-coding-agent" = "1.9.1"
+

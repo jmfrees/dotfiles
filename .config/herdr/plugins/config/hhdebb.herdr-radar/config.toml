@@ -1,0 +1,4 @@
+reorder_workspaces = true
+variant = "auto"
+group_indent = 1
+follow_appearance = true
